@@ -1,0 +1,17 @@
+{
+  "model": "1.7B",
+  "load": {
+    "concurrency": [4,16,1],
+    "modes": ["wide-12","align-12","suffix-12","wide-24","align-24","suffix-24","tri-24","av-24","off"],
+    "repeats": 3,
+    "split": "dev",
+    "notes": "Exploratory short batches. Per mode and concurrency use one service lifetime, three mixed batches with a fresh warmup in front of each. No selection of the primary method from these runs."
+  },
+  "identity": {
+    "concurrency": [4],
+    "modes": ["off","wide-12","align-12"],
+    "repeats": 2,
+    "split": "test",
+    "notes": "Each engine sees the same two permutations. Compare complete sequences both across methods and within a method. Same controls without invariant mode."
+  }
+}

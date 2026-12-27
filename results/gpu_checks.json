@@ -1,0 +1,17 @@
+{
+  "device": "NVIDIA GeForce RTX 4070",
+  "torch": "2.14.0+cu130",
+  "proposer_cases": 3073,
+  "verifier_cases": 1024,
+  "sampling_trials": 8192,
+  "target": [
+    0.2,
+    0.3,
+    0.5
+  ],
+  "observed": [
+    0.197021484375,
+    0.302490234375,
+    0.50048828125
+  ]
+}

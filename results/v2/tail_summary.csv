@@ -1,0 +1,7 @@
+﻿mode,control,requests,max_ms,over120,over250,over500,core250,loop250,gc250
+off,False,192,89.077,0,0,0,0,0,0
+off,True,8,180.584,4,0,0,0,0,0
+suffix-12,False,512,102.886,0,0,0,0,0,0
+suffix-12,True,8,181.739,4,0,0,0,0,0
+align-12,False,320,88.508,0,0,0,0,0,0
+align-12,True,8,181.468,4,0,0,0,0,0

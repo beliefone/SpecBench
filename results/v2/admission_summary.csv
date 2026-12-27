@@ -1,0 +1,3 @@
+﻿mode,batches,proposals,logical_moves,reused_rows,wins,losses,reported_drafts,past_drafts,past_positions,past_accepted,clipped_accepted,reported_verified,reported_accepted,capacity,budget,trimmed,redistributed,kept,uniform,ceiling,gain
+av-24,167,1975,458,16,112,12,1847,64,456,1,4,16847,9264,45864,17303,142,125,9260,6549,12520,2711
+pooled-24,190,2143,532,16,0,0,2015,64,750,18,0,20908,9134,49896,21658,126,0,9134,9134,15319,0

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Keep CSV fixtures and archive exports byte-exact through Git clients.
+*.csv -text !eol
+*.gz binary
+*.png binary

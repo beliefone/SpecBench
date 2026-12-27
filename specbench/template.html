@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpecBench · 投机解码实测</title>
+<style>
+:root{--ink:#122d37;--muted:#536b75;--line:#dce6e6;--sea:#006b60;--blue:#245bb0;--ice:#e0f5eb}
+*{box-sizing:border-box}body{background:#f3f6f6;color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1110px,94%);margin:auto}header{background:#0b2b35;color:white;padding:24px 0 33px;border-top:5px solid #42ceaa}header p{color:#c1d9da;margin:0}
+small{font:600 12px/1.7 ui-monospace,monospace;letter-spacing:1.6px;color:#64e2bc}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0 5px;letter-spacing:-1px}h2{font-size:19px;margin:0 0 8px}p{margin:6px 0}
+.controls,.kpi,.row{display:flex;flex-wrap:wrap;gap:12px}.controls{margin:18px 0;align-items:center;justify-content:space-between}
+label{font-weight:600}select{font:inherit;color:inherit;margin-left:6px;padding:8px;background:white;border:1px solid #b7cacc;border-radius:6px;max-width:100%}
+section,.kpi>div{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 15px}.kpi>div{flex:1 1 200px;margin:0}
+.kpi{margin-bottom:16px}.kpi b{display:block;font-size:30px;letter-spacing:-1px;line-height:1.5}.kpi span,.note,footer{font-size:13px;color:var(--muted)}
+.kpi .lead{background:var(--ice);border-color:#aadcc6;color:#03594b}
+.row>section{flex:1 1 360px;min-width:0}.clip{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 9px}th{font-size:13px;color:var(--muted);font-weight:500}
+td:first-child,th:first-child{text-align:left}tr.highlight{color:var(--sea);background:#eefaf4;font-weight:650}
+.bars{margin:18px 0}.bars>div{display:grid;grid-template-columns:125px 1fr 63px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.track{height:15px;background:#edf1f3;border-radius:3px;position:relative}
+.track i{height:100%;display:block;border-radius:3px}.bars b{text-align:right}
+.warn{padding:11px 14px;background:#fff6e5;border-left:3px solid #cf7a22;margin-top:17px;font-size:14px}
+a{color:#005f73}footer{padding:6px 0 40px}summary{cursor:pointer;font-weight:650}button,select,summary{cursor:pointer}
+@media(max-width:600px){section,.kpi>div{padding:13px}.kpi>div{flex-basis:145px}.controls{align-items:stretch;gap:8px}.controls label{display:flex;justify-content:space-between;align-items:center;width:100%}.bars>div{grid-template-columns:104px 1fr 58px;font-size:13px}.kpi b{font-size:26px}}
+@media print{.clip{overflow:visible}table{font-size:10px}td,th{padding:4px}section{break-inside:avoid}header{background:white;color:var(--ink)}}
+</style>
+<header><div><small>SPECBENCH &nbsp; / &nbsp; vLLM 0.36.0 &nbsp; · &nbsp; RTX 4070</small>
+<h1>候选选得更准，服务就更快吗？</h1>
+<p>Qwen3 单卡推理实测　·　代码改写与中文问答各半　·　BF16　·　每步最多 4 个候选</p></div></header>
+<main>
+<div class="controls">
+<label>模型 <select id="model"><option>1.7B</option><option>0.6B</option></select></label>
+<label>流量 <select id="regime"><option value="closed">固定并发 4</option><option value="burst">每 500 ms 到达 4 条</option></select></label>
+<label>对照 <select id="base"></select></label>
+</div>
+<div id="body" aria-live="polite"></div>
+<section><h2>局部优化能解释多少收益？</h2><div id="micro"></div>
+<p class="note">单位为每次批量提议的微秒数，取 15 轮 CUDA Graph 测量的中位数。只测候选生成，不包括目标模型。512 档对照沿用 256 宽度的扫描块。</p></section>
+<section><details><summary>读数说明与实验边界</summary>
+<p>每个配置用相同的输入、顺序和到达规则。各轮先算指标，再取中位数。范围为各轮最小值至最大值。接受率按全部候选汇总。每轮样本量有限，波动范围不代表置信区间。</p>
+<p>首 token 等待时间 TTFT 从请求发出计时。TPOT 为首尾 token 所在流式数据块的时间差除以输出 token 数减一。达标吞吐统计单位时间内 TTFT ≤ 150 ms 且 TPOT ≤ 10 ms 的成功请求，计时包含最后一批排空。输出上限为 128 tokens。到达上限仍算 HTTP 成功。</p>
+<p>原版 N-gram K=4 的最短匹配长度为 2，min=1 对照和上下文重排使用 1，最长均为 5。Suffix 自适应使用 TRITON_ATTN，其余使用 FLASH_ATTN。输入为合成模板，留出集更换数据和组合，未验证线上分布。小模型与主模型请求数不同。</p>
+<p>代码检查只去掉末尾结束标记与首尾空白，然后与按指令生成的参考代码逐字比较。未给中文问答打分。输出一致性另以 8 条串行请求和普通解码逐 token 比较。</p></details></section>
+<footer>数据来自本地离线归档　·　<a href="summary.csv">汇总表</a>　<a href="per_run.csv">分轮记录</a>　<a href="greedy.csv">逐条一致性</a>　<a href="edits.csv">代码改写验收</a>　<a href="../docs/REPORT.md">技术报告</a></footer>
+</main>
+<script>
+"use strict";
+const data={{DATA}};
+const el=id=>document.getElementById(id), f=(v,n=1)=>v==null?"—":v.toFixed(n), percent=v=>v==null?"—":f(v*100)+"%";
+const label=r=>data.labels[r.mode], color=r=>r.mode==="patched4"?"#087c69":r.mode===el("base").value?"#3c70bd":"#94acb5";
+const table=(head,rows)=>'<div class="clip"><table><thead><tr>'+head.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===data.labels.patched4?'highlight':'')+'">'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function bars(rows,key) {
+ const max=Math.max(...rows.map(r=>r[key]),0.01);
+ return '<div class="bars">'+[...rows].sort((a,b)=>b[key]-a[key]).map(r=>'<div><span>'+label(r)+'</span><div class="track"><i style="width:'+100*r[key]/max+'%;background:'+color(r)+'"></i></div><b>'+f(r[key],key==='tokens_s'?1:2)+'</b></div>').join('')+'</div>';
+}
+
+function selected(r){return r.model===el("model").value && r.regime===el("regime").value}
+function delta(a,b){return b===0?"—":(a>=b?"+":"")+percent(a/b-1)}
+function tile(name,v,desc,style=""){return '<div class="'+style+'"><span>'+name+'</span><b>'+v+'</b><span>'+desc+'</span></div>'}
+function draw(reset=false){
+ const rows=data.summary.filter(selected).sort((a,b)=>b.tokens_s-a.tokens_s);
+ const patch=rows.find(r=>r.mode==="patched4");
+ if(!patch){el("body").innerHTML="<p>当前组合缺少插件记录。</p>";return}
+ if(reset){
+  let prev=el("base").value;
+  el("base").innerHTML=rows.filter(r=>r!==patch).map(r=>'<option value="'+r.mode+'">'+label(r)+'</option>').join("");
+  el("base").value=rows.some(r=>r.mode===prev)?prev:"unigram4";
+ }
+ const base=rows.find(r=>r.mode===el("base").value);
+ if(!base){el("body").innerHTML="<p>请选择已有对照。</p>";return}
+ const count=patch.requests, range=r=>f(r.tokens_s_min)+"–"+f(r.tokens_s_max);
+ let result='<div class="kpi">'+tile('重排吞吐 · token/s',f(patch.tokens_s),range(patch)+' 跨轮范围','lead')
+ +tile("相对吞吐",delta(patch.tokens_s,base.tokens_s),"对照 "+label(base))
+ +tile("达标吞吐 · 请求/s",f(patch.goodput,2),"对照 "+f(base.goodput,2)+"　"+delta(patch.goodput,base.goodput))
+ +tile("候选接受率",percent(patch.acceptance),"对照 "+percent(base.acceptance))+'</div>';
+ result+='<div class="row"><section><h2>输出吞吐 · token/s</h2>'+bars(rows,"tokens_s")+
+ '<p class="note">绿色为重排，蓝色为所选对照。每种方法共 '+count+' 条请求，'+patch.repeats+' 轮。</p></section><section><h2>达标吞吐 · 请求/s</h2>'+bars(rows,'goodput')+
+ '<p class="note">TTFT ≤ 150 ms 且 TPOT ≤ 10 ms，包含排空时间。达标与答案质量分开统计。</p></section></div>';
+ result+='<section><h2>等待时间与任务结果</h2>'+table(['方法','TTFT P95 / ms','TPOT P95 / ms','总耗时 P50 / ms','达标率','截断数','改写正确','按时且正确','串行一致'],
+ rows.map(r=>{
+ const q=data.edits.filter(x=>selected(x)&&x.mode===r.mode),g=data.greedy.filter(x=>x.model===r.model&&x.method===r.mode);
+ const ratio=k=>q.length?q.filter(x=>+x[k]).length+" / "+q.length:"—";
+ return [label(r),f(r.ttft_p95),f(r.tpot_p95,2),f(r.e2e_p50),percent(r.attained),r.truncated,ratio('exact'),ratio('timely_exact'),g.length?g.filter(x=>x.equal).length+" / "+g.length:"—"];
+ }))+'<div class="warn">串行一致仅比较 8 条单独的请求。代码改写按文本核对，问答未评分。请勿把候选接受率当作任务准确率。</div></section>';
+ result+='<section><h2>各轮结果 · token/s</h2>'+table(["方法",...Array.from({length:patch.repeats},(_,i)=>"第 "+(i+1)+" 轮"),"跨轮范围","累计候选","接受率","输出 token 数"],rows.map(r=>[label(r),...data.rows.filter(x=>selected(x)&&x.mode===r.mode).map(x=>f(x.tokens_s)),range(r),r.draft_tokens,percent(r.acceptance),r.out_tokens]))+
+ '<p class="note">主实验每种方法启动一次服务。Suffix 自适应路径使用不同注意力后端。小样本和到达速率上限都会影响排名。</p></section>';
+ const check=data.summary.filter(r=>r.regime==="recheck"&&r.model===patch.model);
+ if(check.length&&patch.regime==="closed")result+='<section><h2>独立环境复测 · 固定并发 4</h2>'+table(["方法","中位吞吐","跨轮范围","达标吞吐","轮数"],check.map(r=>[label(r),f(r.tokens_s),range(r),f(r.goodput,2),r.repeats]))+'<p class="note">独立 Python 环境，复用同一硬件、输入与模型，每轮重新启动服务并轮换顺序。该表与上方的主实验分开计数。</p></section>';
+ el("body").innerHTML=result;
+}
+el("model").onchange=el("regime").onchange=()=>draw(true);
+el("base").onchange=()=>draw();
+el("micro").innerHTML=data.micro?table(["最大上下文","批大小","原版 min=1","重排未分块","重排最终版"],data.micro.map(r=>[r.max_context,r.batch,f(r.median_us.vllm_min1,2),f(r.median_us.untiled,2),f(r.median_us.context,2)])):"无独立微基准。";
+if(data.profiles?.ngram)el("micro").innerHTML+='<p>在一次原版 N-gram 跟踪中，提议内核仅占累计 GPU 内核时间的 '+f(100*data.profiles.ngram.kernel_us.propose/data.profiles.ngram.total_us,3)+'%。更值得关注的是候选质量能否减少目标模型的执行轮数。</p>';
+draw(true);
+</script>
+</html>

@@ -1,0 +1,5 @@
+﻿mode,requests,idle_before,idle_after,running,waiting,kv_share,reported_aborts,reported_stops,reported_limits,close,close_equal,limit,limit_equal,full,full_equal,retry,retry_equal
+off,96,True,True,0.0,0.0,0.0,0.0,63.0,17.0,16,16,16,16,32,32,32,32
+wide-12,96,True,True,0.0,0.0,0.0,0.0,63.0,17.0,16,16,16,16,32,32,32,32
+align-12,96,True,True,0.0,0.0,0.0,0.0,63.0,17.0,16,16,16,16,32,32,32,32
+suffix-12,96,True,True,0.0,0.0,0.0,0.0,63.0,17.0,16,16,16,16,32,32,32,32

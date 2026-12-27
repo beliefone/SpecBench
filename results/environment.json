@@ -1,0 +1,364 @@
+{
+  "os": "Ubuntu 26.04 LTS",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "gpu": "NVIDIA GeForce RTX 4070, 621.24, 12282 MiB, 8.9",
+  "python": "3.12.16",
+  "vllm_commit": "g770a0d5ea",
+  "snapshots": {
+    "1.7B": [
+      "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      {
+        "model-00001-of-00002.safetensors": [
+          3441185608,
+          "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+        ],
+        "model-00002-of-00002.safetensors": [
+          622329984,
+          "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        ]
+      }
+    ],
+    "0.6B": [
+      "c1899de289a04d12100db370d81485cdf75e47ca",
+      {
+        "model.safetensors": [
+          1503300328,
+          "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+        ]
+      }
+    ]
+  },
+  "sha256": {
+    "specbench/gpu.py": "96d508fe162510049958686218281af02683ca115213a2580194e28d301948c7",
+    "scripts/serve.sh": "2da18c211f79cbadea6853ef0647e091cc2bc3132195a0977ec79f70b8e3e4f1",
+    "requirements.lock": "76832fb722aac7aae02dd96a42aeae95246e5dea4f45a9e825f1b6ec1b8f8f58",
+    "experiments/evaluation.json": "f05195c548f72a6dd5478cd7d7b6c02a2e69e340bc3d9c7f9bfe63a964ed3cd7"
+  },
+  "servers": {
+    "ngram2-1798292691982271563.log": {
+      "model": "1.7B",
+      "method": "ngram2",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 23843 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":2\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "8b185130dfbaa4cf3cb70c80f90d744d5b1981208e22579d02647ab55392f437"
+    },
+    "ngram2-1798292878836619891.log": {
+      "model": "1.7B",
+      "method": "ngram2",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 26619 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":2\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "f43322fbc588935198770c2e18af1a3e2be12ad7ecf2be4596a255ae1f8ab499"
+    },
+    "ngram2-1798293369838206707.log": {
+      "model": "1.7B",
+      "method": "ngram2",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 23017 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":2\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "2e199b0848dda49eea3d218e31a97385c09182ccca476b46289d4ba376b8acc7"
+    },
+    "ngram4-1798292803148217456.log": {
+      "model": "1.7B",
+      "method": "ngram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 24485 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "300f599458b2e4a012c782413fa119c9dc856153b6810ca6034627f4da5f55fb"
+    },
+    "ngram4-1798292966062985834.log": {
+      "model": "1.7B",
+      "method": "ngram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 24063 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "871a53dca7d5ba09ef3bde97eb9ec6729e95bd4a39c210ece8c6e1daec13b415"
+    },
+    "ngram4-1798293168281784308.log": {
+      "model": "1.7B",
+      "method": "ngram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 24295 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "f6389c3ae0f14ef05ae714d2a54da522812d36e57fda459857086c8b5a43d439"
+    },
+    "off0-1798292553345201800.log": {
+      "model": "1.7B",
+      "method": "off",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 24079 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 ",
+      "log_sha256": "16091d1fcacd94bb24e87aff5f99bfbec38438b1f1c7eb2df6fa4a231b8d9ab1"
+    },
+    "off0-1798293045349260146.log": {
+      "model": "1.7B",
+      "method": "off",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 23865 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 ",
+      "log_sha256": "cdb5b659bab4e21ce487501c6d96da312d6505b781c940941f2d9f63474f8e36"
+    },
+    "off0-1798293245992420921.log": {
+      "model": "1.7B",
+      "method": "off",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 26261 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 ",
+      "log_sha256": "b3d3d6172a46756be1a009b14735e1be5ba4145234f38906ec0695c92e676891"
+    },
+    "ngram4-1798293808757196221.log": {
+      "model": "0.6B",
+      "method": "ngram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-0.6B --host 127.0.0.1 --port 23491 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "057004644d8b6a42dfad8d7b2b8f9e0b3edb02f5d9cbbd0abd13a54ce061bcae"
+    },
+    "off0-1798294039799129075.log": {
+      "model": "0.6B",
+      "method": "off",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-0.6B --host 127.0.0.1 --port 26373 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 ",
+      "log_sha256": "7c1f75213a4319c68b651877cc9843edf94dadbbe0fa0b2049d78a14575d1f88"
+    },
+    "patched4-1798293953669917102.log": {
+      "model": "0.6B",
+      "method": "patched4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": true,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-0.6B --host 127.0.0.1 --port 23685 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"context_ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "c0d43ae62277955ddaf91feaf7f5344da3ab896f34ce008c8828cec41a673ba5"
+    },
+    "unigram4-1798294010283813419.log": {
+      "model": "0.6B",
+      "method": "unigram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-0.6B --host 127.0.0.1 --port 25645 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "66a87ce46a913d08b856b4a6f35b5fed34f926075905ba2166fe5ac2fadbcfb2"
+    },
+    "adaptive4-1798293718763464846.log": {
+      "model": "1.7B",
+      "method": "adaptive4",
+      "attention": [
+        "TRITON_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 26503 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"suffix\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"suffix_decoding_corpus_tokens\\\":0\\,\\\"enable_adaptive_verification\\\":true\\} --attention-backend TRITON_ATTN ",
+      "log_sha256": "65fcfe2c7832e19f8f5ba4b9583671408f8d8b18f6935a1e5582c2a9815df058"
+    },
+    "ngram4-1798293455806633658.log": {
+      "model": "1.7B",
+      "method": "ngram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 23065 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":2\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "79c57e5e6783a157148199b84d69d490367ca1e14d6616f988a72ecfa3f2b241"
+    },
+    "off0-1798293570167052935.log": {
+      "model": "1.7B",
+      "method": "off",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 26265 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 ",
+      "log_sha256": "fb44a8235882e069bc2d73f46080bf7fd9049abc0b999a4ae2dcd0576227edcd"
+    },
+    "patched4-1798293873671589173.log": {
+      "model": "1.7B",
+      "method": "patched4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": true,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 26315 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"context_ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "20d431fb5ff1b2c217aa692c0211ac1c383e2737d63933d49441e4c82e1a287d"
+    },
+    "suffix4-1798293640421763664.log": {
+      "model": "1.7B",
+      "method": "suffix4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 24777 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"suffix\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"suffix_decoding_corpus_tokens\\\":0\\,\\\"enable_adaptive_verification\\\":false\\} ",
+      "log_sha256": "630cf4437d19f8d93c093cc7d6992f54642f53a37dff261224ca43284af59b21"
+    },
+    "unigram4-1798293520136321258.log": {
+      "model": "1.7B",
+      "method": "unigram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/Qwen3-1.7B --host 127.0.0.1 --port 25511 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "a798c7507f674bdbcafe02f30465af64d6fd9f7378fd1994a87be1c8ddf76183"
+    },
+    "patched4-1798294235977170096.log": {
+      "model": "1.7B",
+      "method": "patched4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": true,
+      "command": "vllm serve $HOME/.local/share/specbench4070/recheck/Qwen3-1.7B --host 127.0.0.1 --port 26663 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"context_ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "adf1e0bacd3635136e158575b2185d52a98cebe17057f90afc29193b329ba779"
+    },
+    "patched4-1798294296507633124.log": {
+      "model": "1.7B",
+      "method": "patched4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": true,
+      "command": "vllm serve $HOME/.local/share/specbench4070/recheck/Qwen3-1.7B --host 127.0.0.1 --port 25191 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"context_ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "8299b73ca93f47577816487e920144e17a63faa9e2c1396a94f74a9d6477ec7b"
+    },
+    "patched4-1798294370966528723.log": {
+      "model": "1.7B",
+      "method": "patched4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": true,
+      "command": "vllm serve $HOME/.local/share/specbench4070/recheck/Qwen3-1.7B --host 127.0.0.1 --port 25593 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"context_ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "b7a2f99a3cecdb36b886ac813ef2dae89e3687f9a1acf1a38ccaf426fa159e44"
+    },
+    "unigram4-1798294177516528250.log": {
+      "model": "1.7B",
+      "method": "unigram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/recheck/Qwen3-1.7B --host 127.0.0.1 --port 26675 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "fc8fdbb4f3b1ac1e525efb7f971fb1632dfe3056a0f135a3f7c04a1bd622cca8"
+    },
+    "unigram4-1798294321869914224.log": {
+      "model": "1.7B",
+      "method": "unigram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/recheck/Qwen3-1.7B --host 127.0.0.1 --port 24957 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "a05b1d8ed46f169f212737a576af650a4670388c4ec0e6ecf0b093580775b817"
+    },
+    "unigram4-1798294347176293545.log": {
+      "model": "1.7B",
+      "method": "unigram4",
+      "attention": [
+        "FLASH_ATTN"
+      ],
+      "graph": [
+        "FULL_AND_PIECEWISE"
+      ],
+      "context_ngram_active": false,
+      "command": "vllm serve $HOME/.local/share/specbench4070/recheck/Qwen3-1.7B --host 127.0.0.1 --port 25023 --served-model-name specbench --max-model-len 2048 --gpu-memory-utilization 0.75 --max-num-seqs 4 --dtype bfloat16 --no-enable-prefix-caching --no-enable-log-requests --generation-config vllm --seed 42 --speculative-config \\{\\\"method\\\":\\\"ngram\\\"\\,\\\"num_speculative_tokens\\\":4\\,\\\"prompt_lookup_min\\\":1\\,\\\"prompt_lookup_max\\\":5\\} ",
+      "log_sha256": "819fa31c1edcc753e60f9c9931550ba2cbafb418670708e2a99893bc1a0b02f4"
+    }
+  }
+}

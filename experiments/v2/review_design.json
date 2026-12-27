@@ -1,0 +1,46 @@
+{
+  "role": "Follow-up on shared code context. Real project excerpts and 32 authored review edits. Separate from the primary workload and the public benchmark.",
+  "model": "4B-Instruct-2507",
+  "split": "review",
+  "regime": "cache",
+  "concurrency": 4,
+  "n": 32,
+  "contexts": 8,
+  "changes_per_context": 4,
+  "verification_width": 12,
+  "batch_invariant": true,
+  "max_num_batched_tokens": 512,
+  "max_output_tokens": 448,
+  "seed": 42024,
+  "warmup": 8,
+  "cells": [
+    [
+      "wide-12",
+      false
+    ],
+    [
+      "align-12",
+      true
+    ],
+    [
+      "suffix-12",
+      false
+    ],
+    [
+      "wide-12",
+      true
+    ],
+    [
+      "align-12",
+      false
+    ],
+    [
+      "suffix-12",
+      true
+    ]
+  ],
+  "order": "One independent plain reference per cache condition. Six balanced Williams rows for the six cells. Each starts in each position once and follows each other cell exactly once. Every launch is fresh and warmed on unrelated dev inputs. Cycles visit eight distinct source modules once before the next change per module. Request order is identical across cells in a block.",
+  "primary": "Median paired relative change in output tokens per second for align-12 vs wide-12 with prefix caching enabled. Keep all trials. Report complete sequence equality against ordinary decoding and regression-test results including truncation.",
+  "secondary": "Cache on/off per proposer. Suffix comparison. Interaction. Prefix query/hit and computed tokens, preemption count, stage times, TTFT, throughput of passing edits, measured GPU board energy.",
+  "limits": "Only one model, eight contexts and four related tasks per context. Tests written with the issues. This is a controlled service experiment. The public benchmark is separate."
+}

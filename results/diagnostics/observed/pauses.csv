@@ -1,0 +1,11 @@
+﻿file,tokens_s,longest_gap_ms,next_chunk_tokens,max_chunk_tokens,independent_delay_ms
+patched-0.json.gz,673.96,68.68,2,5,0
+patched-1.json.gz,663.74,68.72,1,5,0
+patched-2.json.gz,662.27,69.16,2,24,0
+patched-3.json.gz,672.6,68.88,1,5,0
+patched-4.json.gz,663.23,68.58,1,5,0
+unigram-0.json.gz,601.19,577.5,45,48,0
+unigram-1.json.gz,667.82,68.83,1,5,0
+unigram-2.json.gz,660.77,68.98,1,5,0
+unigram-3.json.gz,669.67,69.71,1,5,0
+unigram-4.json.gz,663.07,69.25,2,5,0

@@ -1,0 +1,15 @@
+{
+  "seed": 1301,
+  "max_output_tokens": 128,
+  "slo_ms": {"ttft":150,"tpot":10},
+  "burst_every_s":0.50,
+  "burst_size":4,
+  "holdout_methods":["ngram4","patched4","unigram4","off","suffix4","adaptive4"],
+  "secondary_methods":["ngram4","patched4","unigram4","off"],
+  "primary_model":"1.7B",
+  "primary_repeats":3,
+  "primary_count":32,
+  "secondary_model":"0.6B",
+  "secondary_repeats":2,
+  "secondary_count":16
+}

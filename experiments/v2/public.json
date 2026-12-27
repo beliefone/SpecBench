@@ -1,0 +1,560 @@
+{
+  "dataset": "nuprl/CanItEdit",
+  "revision": "3c07f38b1f9385f3214fcea94d4664c79df0d36a",
+  "sha256": "9f78b1a2378b96b24d158a6fe83d69aa18e43a360ae3b7d0891c02f660cc6222",
+  "model": "4B-Instruct-2507",
+  "cap": 1024,
+  "field": "instruction_descriptive",
+  "prompts_sha256": "b48c77751446bfd85c1cd15a57949eb7c6ea8218df362c29bdbba493c4e2aeb0",
+  "tests_sha256": "341212c1bdc045c5be5ceff6f2ed59267339be87ed9aa822a6c9a82c1f40ae40",
+  "candidates": [
+    {
+      "id": "cie-002",
+      "status": "included",
+      "length": 245,
+      "reference": 151,
+      "assertions": 13,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-003",
+      "status": "included",
+      "length": 125,
+      "reference": 19,
+      "assertions": 6,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-004",
+      "status": "included",
+      "length": 186,
+      "reference": 112,
+      "assertions": 16,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-007",
+      "status": "included",
+      "length": 94,
+      "reference": 44,
+      "assertions": 12,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-008",
+      "status": "included",
+      "length": 228,
+      "reference": 238,
+      "assertions": 7,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-009",
+      "status": "included",
+      "length": 217,
+      "reference": 160,
+      "assertions": 12,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-010",
+      "status": "included",
+      "length": 133,
+      "reference": 90,
+      "assertions": 10,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-011",
+      "status": "included",
+      "length": 194,
+      "reference": 157,
+      "assertions": 12,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-012",
+      "status": "included",
+      "length": 246,
+      "reference": 213,
+      "assertions": 22,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-014",
+      "status": "included",
+      "length": 279,
+      "reference": 282,
+      "assertions": 9,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-016",
+      "status": "included",
+      "length": 499,
+      "reference": 405,
+      "assertions": 31,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-017",
+      "status": "included",
+      "length": 297,
+      "reference": 237,
+      "assertions": 19,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-018",
+      "status": "included",
+      "length": 428,
+      "reference": 341,
+      "assertions": 22,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-019",
+      "status": "included",
+      "length": 670,
+      "reference": 680,
+      "assertions": 24,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-020",
+      "status": "included",
+      "length": 593,
+      "reference": 559,
+      "assertions": 8,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-021",
+      "status": "controls",
+      "length": 364,
+      "reference": 272,
+      "assertions": 12,
+      "positive": "pass",
+      "negative": "resource"
+    },
+    {
+      "id": "cie-022",
+      "status": "length",
+      "length": 1014,
+      "reference": 871,
+      "assertions": 11
+    },
+    {
+      "id": "cie-023",
+      "status": "included",
+      "length": 648,
+      "reference": 597,
+      "assertions": 18,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-024",
+      "status": "included",
+      "length": 434,
+      "reference": 376,
+      "assertions": 13,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-031",
+      "status": "included",
+      "length": 592,
+      "reference": 589,
+      "assertions": 19,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-034",
+      "status": "controls",
+      "length": 254,
+      "reference": 188,
+      "assertions": 8,
+      "positive": "restricted",
+      "negative": "restricted"
+    },
+    {
+      "id": "cie-035",
+      "status": "included",
+      "length": 374,
+      "reference": 382,
+      "assertions": 15,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-036",
+      "status": "included",
+      "length": 533,
+      "reference": 476,
+      "assertions": 24,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-037",
+      "status": "included",
+      "length": 457,
+      "reference": 569,
+      "assertions": 22,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-039",
+      "status": "included",
+      "length": 214,
+      "reference": 152,
+      "assertions": 5,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-040",
+      "status": "included",
+      "length": 482,
+      "reference": 408,
+      "assertions": 33,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-044",
+      "status": "length",
+      "length": 964,
+      "reference": 1044,
+      "assertions": 20
+    },
+    {
+      "id": "cie-045",
+      "status": "included",
+      "length": 304,
+      "reference": 277,
+      "assertions": 10,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-046",
+      "status": "included",
+      "length": 260,
+      "reference": 219,
+      "assertions": 3,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-048",
+      "status": "included",
+      "length": 151,
+      "reference": 134,
+      "assertions": 5,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-049",
+      "status": "included",
+      "length": 161,
+      "reference": 111,
+      "assertions": 19,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-050",
+      "status": "included",
+      "length": 447,
+      "reference": 930,
+      "assertions": 6,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-051",
+      "status": "included",
+      "length": 369,
+      "reference": 275,
+      "assertions": 14,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-053",
+      "status": "length",
+      "length": 1651,
+      "reference": 1587,
+      "assertions": 49
+    },
+    {
+      "id": "cie-056",
+      "status": "length",
+      "length": 1312,
+      "reference": 1276,
+      "assertions": 34
+    },
+    {
+      "id": "cie-057",
+      "status": "included",
+      "length": 255,
+      "reference": 105,
+      "assertions": 5,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-058",
+      "status": "included",
+      "length": 724,
+      "reference": 731,
+      "assertions": 46,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-063",
+      "status": "included",
+      "length": 307,
+      "reference": 308,
+      "assertions": 18,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-067",
+      "status": "controls",
+      "length": 448,
+      "reference": 625,
+      "assertions": 8,
+      "positive": "restricted",
+      "negative": "restricted"
+    },
+    {
+      "id": "cie-072",
+      "status": "included",
+      "length": 184,
+      "reference": 89,
+      "assertions": 4,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-073",
+      "status": "included",
+      "length": 307,
+      "reference": 248,
+      "assertions": 14,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-076",
+      "status": "included",
+      "length": 281,
+      "reference": 207,
+      "assertions": 12,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-077",
+      "status": "controls",
+      "length": 261,
+      "reference": 194,
+      "assertions": 4,
+      "positive": "restricted",
+      "negative": "restricted"
+    },
+    {
+      "id": "cie-079",
+      "status": "included",
+      "length": 358,
+      "reference": 278,
+      "assertions": 18,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-080",
+      "status": "included",
+      "length": 363,
+      "reference": 233,
+      "assertions": 10,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-081",
+      "status": "included",
+      "length": 280,
+      "reference": 208,
+      "assertions": 7,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-089",
+      "status": "included",
+      "length": 125,
+      "reference": 60,
+      "assertions": 7,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-091",
+      "status": "included",
+      "length": 132,
+      "reference": 51,
+      "assertions": 10,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-092",
+      "status": "included",
+      "length": 145,
+      "reference": 76,
+      "assertions": 5,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-094",
+      "status": "controls",
+      "length": 367,
+      "reference": 303,
+      "assertions": 16,
+      "positive": "restricted",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-097",
+      "status": "length",
+      "length": 1072,
+      "reference": 1088,
+      "assertions": 72
+    },
+    {
+      "id": "cie-099",
+      "status": "included",
+      "length": 366,
+      "reference": 412,
+      "assertions": 20,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-101",
+      "status": "included",
+      "length": 422,
+      "reference": 498,
+      "assertions": 17,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-102",
+      "status": "controls",
+      "length": 256,
+      "reference": 200,
+      "assertions": 15,
+      "positive": "restricted",
+      "negative": "restricted"
+    },
+    {
+      "id": "cie-103",
+      "status": "included",
+      "length": 335,
+      "reference": 218,
+      "assertions": 29,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-104",
+      "status": "included",
+      "length": 611,
+      "reference": 555,
+      "assertions": 16,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-106",
+      "status": "included",
+      "length": 527,
+      "reference": 465,
+      "assertions": 14,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-107",
+      "status": "included",
+      "length": 260,
+      "reference": 259,
+      "assertions": 16,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-115",
+      "status": "included",
+      "length": 282,
+      "reference": 136,
+      "assertions": 15,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-116",
+      "status": "included",
+      "length": 598,
+      "reference": 572,
+      "assertions": 21,
+      "positive": "pass",
+      "negative": "test_error"
+    },
+    {
+      "id": "cie-117",
+      "status": "included",
+      "length": 457,
+      "reference": 354,
+      "assertions": 18,
+      "positive": "pass",
+      "negative": "assertion"
+    },
+    {
+      "id": "cie-120",
+      "status": "included",
+      "length": 603,
+      "reference": 367,
+      "assertions": 20,
+      "positive": "pass",
+      "negative": "assertion"
+    }
+  ]
+}

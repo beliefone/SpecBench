@@ -1,0 +1,14 @@
+{
+  "role": "Correctness only. No throughput or latency comparisons. Check mixed completions, client-side disconnects, length stops, and subsequent reuse without restarting.",
+  "model": "1.7B",
+  "batch_invariant": true,
+  "modes": ["off","wide-12","align-12","suffix-12"],
+  "concurrency": 4,
+  "clients": 8,
+  "warmup": 8,
+  "seed": 42024,
+  "limits": [1,2,11,12,13,14,25,26],
+  "pattern": ["close-1","full","limit","full","close-2","full","limit","full"],
+  "repeat": "Reissue all interrupted and length-limited inputs in reverse order for complete generation. Compare against independent batch-invariant plain decoding, including EOS or length.",
+  "metrics": "Observe vLLM running, waiting, KV usage and finish counts before traffic and after recovery. A client disconnect alone does not prove an engine abort."
+}

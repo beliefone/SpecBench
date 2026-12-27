@@ -1,0 +1,21 @@
+{
+  "purpose": "Follow-up serving study. Compare paired SLO attainment, queue cost and GPU energy with the same arrival times, requests and batch-invariant greedy settings.",
+  "model": "1.7B",
+  "split": "test",
+  "concurrency": 4,
+  "modes": ["wide-12", "align-12", "suffix-12"],
+  "method_order": "Six permutations in itertools order. New service per method and window. Warm up before each run. Preserve complete recordings, including stalls.",
+  "batch_invariant": true,
+  "profiles": ["trace-3", "trace-5", "trace-7", "trace-9", "trace-11", "even-7"],
+  "profile_order": "Cyclic left rotation by window. Open loop, one task and connection budget per arrival. The event loop may deliver late, so latency starts at the scheduled time.",
+  "repetitions": 3,
+  "permutation_seed": 42024,
+  "n": 192,
+  "warmup": 8,
+  "slo_ms": {"ttft":150,"tpot":10},
+  "secondary_slo_ms": {"ttft":300,"tpot":15},
+  "primary": "Window-paired change in the SLO pass fraction at 7 arrivals per second, aligned versus native wide N-gram. Include the entire drain.",
+  "secondary": "Identical prompts with uniform pacing at 7/s. Full load sweep. Suffix. GPU board joules per completed request. Mean vLLM queue duration. Exact edits per second meeting SLO.",
+  "energy": "NVML cumulative millijoule readings around the entire stream window on device 0. No idle subtraction. Include idle and drain, exclude startup, warmup and metrics polling. Mark unavailable readings explicitly.",
+  "limitations": "Six short active windows from Azure code arrivals. Synthetic mapping to 64 local inputs repeated three times. Only arrival spacing transfers."
+}

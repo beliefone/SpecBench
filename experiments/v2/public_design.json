@@ -1,0 +1,15 @@
+{
+  "dataset": "nuprl/CanItEdit",
+  "selection": "Reviewed Python tasks in CANDIDATES. Both input and official solution at most 992 tokens. At least one assert, reference passes, unedited program fails a test.",
+  "role": "Supplemental out-of-domain transfer, not a tuning set or an official leaderboard score.",
+  "model": "4B-Instruct-2507",
+  "modes": ["wide-12","align-12","suffix-12"],
+  "control": "One descriptive plain run before the rotation.",
+  "concurrency": 4,
+  "warmup": 4,
+  "max_output_tokens": 1024,
+  "seed": 7913,
+  "repeats": 3,
+  "quality": "Only one whole outer Python Markdown fence may be stripped. Reject truncated outputs. Count every failure including policy rejections. Never change the prompt based on results.",
+  "metric": "Output tokens/s and sandbox test-passing edits/s. Median paired relative differences by block."
+}

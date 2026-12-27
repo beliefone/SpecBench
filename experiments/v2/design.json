@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "development_only": ["original prompt sweep", "candidate length screen", "calibration", "adaptive verification"],
+  "objective": "Maximize output tokens/s on mixed closed-loop traffic, subject to reviewing task quality, latency and negative controls.",
+  "primary_model": "1.7B",
+  "primary_comparison": ["align-12","wide-12"],
+  "policy": "Fixed K decided on the mixed 1.7B development set. Retain the same K and calibration for model transfer.",
+  "primary_modes": ["wide-12","align-12","suffix-12","ctx-12","cursor-12"],
+  "secondary_model": "4B-Instruct-2507",
+  "secondary_modes": ["wide-12","align-12","suffix-12"],
+  "regimes": ["mix", "burst", "code", "table", "qa"],
+  "rounds": "One rotation per method. Each one starts once in each relative execution position.",
+  "primary_metric": "Median matched-block relative change in output tokens/s, mix.",
+  "secondary_metrics": ["goodput", "timely successful code and table edits/s", "matched identical outputs", "per-task E2E P50", "QA label accuracy", "verified slot count"],
+  "slo_ms": {"ttft":150, "tpot":10},
+  "burst_seconds": {"1.7B":0.45,"4B-Instruct-2507":0.85},
+  "warmup_requests": 8,
+  "concurrency": 4,
+  "tokens": 448,
+  "permutation_seed": 42024,
+  "plain_control": "One independent run of mix on each model, descriptive only.",
+  "rule": "Report every completed paired block, including stalls. Never replace a completed slow trial. No model-generated code execution. No equivalence claim from matching aggregate output length."
+}

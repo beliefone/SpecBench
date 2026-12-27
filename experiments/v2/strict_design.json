@@ -1,0 +1,12 @@
+{
+  "role": "Follow-up after the main rotation and identity pilot. Report all streams, including mismatches. No timing result is a filter.",
+  "models": ["1.7B","4B-Instruct-2507"],
+  "split": "test",
+  "regime": "mix",
+  "concurrency": 4,
+  "batch_invariant": true,
+  "repeats": 3,
+  "modes": ["wide-12","align-12","suffix-12"],
+  "public": "Same 4B subset, ordering, tokens, sandbox and judgements as public_design.json, with batch invariance enabled.",
+  "comparisons": ["all sequences vs a plain run with these settings", "paired throughput vs the same native methods", "each sequence vs the first rotation of the same method"]
+}

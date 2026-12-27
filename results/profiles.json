@@ -1,0 +1,136 @@
+{
+  "ngram": {
+    "kernel_us": {
+      "other": 20379.88599999912,
+      "gemm": 560658.3820000022,
+      "attention": 34305.230999999876,
+      "sample": 717.8760000000004,
+      "propose": 186.23799999999994
+    },
+    "count": {
+      "other": 12546,
+      "gemm": 7458,
+      "attention": 1848,
+      "sample": 262,
+      "propose": 132
+    },
+    "total_us": 616247.6130000012,
+    "top": [
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_1",
+        264931.12
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_1",
+        246272.32
+      ],
+      [
+        "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+        48097.66
+      ],
+      [
+        "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64",
+        34305.23
+      ],
+      [
+        "triton_red_fused_fused_add_rms_norm_2",
+        3335.06
+      ],
+      [
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_4",
+        3186.43
+      ],
+      [
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_3",
+        3185.0
+      ],
+      [
+        "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 con",
+        3026.72
+      ],
+      [
+        "triton_red_fused_fused_add_rms_norm_0",
+        2912.48
+      ],
+      [
+        "triton_poi_fused_mul_silu_slice_1",
+        2499.32
+      ],
+      [
+        "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true",
+        1357.28
+      ],
+      [
+        "_compute_local_logits_stats_kernel",
+        370.11
+      ]
+    ]
+  },
+  "patched": {
+    "kernel_us": {
+      "other": 17804.694999999905,
+      "gemm": 489094.86100000574,
+      "attention": 29816.590999999957,
+      "sample": 642.6120000000001,
+      "propose": 162.90699999999995
+    },
+    "count": {
+      "other": 10836,
+      "gemm": 6441,
+      "attention": 1596,
+      "sample": 226,
+      "propose": 114
+    },
+    "total_us": 537521.6660000056,
+    "top": [
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_1",
+        225168.54
+      ],
+      [
+        "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_1",
+        214427.96
+      ],
+      [
+        "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+        48141.85
+      ],
+      [
+        "void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64",
+        29816.59
+      ],
+      [
+        "triton_red_fused_fused_add_rms_norm_2",
+        2924.06
+      ],
+      [
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_3",
+        2777.79
+      ],
+      [
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_4",
+        2764.35
+      ],
+      [
+        "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 con",
+        2640.16
+      ],
+      [
+        "triton_red_fused_fused_add_rms_norm_0",
+        2548.69
+      ],
+      [
+        "triton_poi_fused_mul_silu_slice_1",
+        2214.44
+      ],
+      [
+        "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true",
+        1356.51
+      ],
+      [
+        "_compute_local_logits_stats_kernel",
+        323.86
+      ]
+    ]
+  }
+}

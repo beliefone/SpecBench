@@ -1,0 +1,124 @@
+{
+  "torch": "2.14.0+cu130",
+  "devices": {
+    "cpu": {
+      "hardware": "cpu",
+      "random": {
+        "lookup": 2496,
+        "copy": 679,
+        "rewrite": 299
+      },
+      "development": {
+        "lookup": 546,
+        "copy": 284,
+        "rewrite": 72
+      }
+    },
+    "cuda": {
+      "hardware": "NVIDIA GeForce RTX 4070",
+      "random": {
+        "lookup": 2496,
+        "copy": 679,
+        "rewrite": 299
+      },
+      "development": {
+        "lookup": 546,
+        "copy": 284,
+        "rewrite": 72
+      }
+    }
+  },
+  "seed": 199080,
+  "shapes": [
+    [
+      16,
+      1
+    ],
+    [
+      91,
+      3
+    ],
+    [
+      505,
+      7
+    ],
+    [
+      1000,
+      4
+    ],
+    [
+      2048,
+      8
+    ],
+    [
+      2048,
+      12
+    ],
+    [
+      2048,
+      16
+    ],
+    [
+      4096,
+      24
+    ],
+    [
+      8192,
+      32
+    ]
+  ],
+  "export_cpu": {
+    "batch": 4,
+    "k": 12,
+    "width": 2048,
+    "prefixes": {
+      "rewrite": 11,
+      "lookup": 67,
+      "copy": 50
+    },
+    "operations": {
+      "aten.__and__.Scalar": 1,
+      "aten.__and__.Tensor": 24,
+      "aten.__or__.Tensor": 4,
+      "aten._assert_tensor_metadata.default": 6,
+      "aten.add.Tensor": 40,
+      "aten.all.dim": 2,
+      "aten.amax.default": 3,
+      "aten.amin.default": 5,
+      "aten.arange.default": 4,
+      "aten.arange.start_step": 1,
+      "aten.bitwise_not.default": 1,
+      "aten.clamp.default": 14,
+      "aten.clamp_max.default": 1,
+      "aten.clamp_min.default": 1,
+      "aten.eq.Tensor": 8,
+      "aten.floor_divide.default": 2,
+      "aten.gather.default": 14,
+      "aten.ge.Scalar": 7,
+      "aten.ge.Tensor": 7,
+      "aten.gt.Scalar": 5,
+      "aten.gt.Tensor": 1,
+      "aten.index_select.default": 4,
+      "aten.le.Tensor": 1,
+      "aten.lt.Scalar": 2,
+      "aten.lt.Tensor": 14,
+      "aten.maximum.default": 2,
+      "aten.mul.Tensor": 7,
+      "aten.ne.Tensor": 1,
+      "aten.pad.default": 2,
+      "aten.remainder.Scalar": 5,
+      "aten.reshape.default": 28,
+      "aten.rsub.Scalar": 2,
+      "aten.select.int": 1,
+      "aten.slice.Tensor": 13,
+      "aten.sub.Tensor": 14,
+      "aten.sum.dim_IntList": 6,
+      "aten.to.dtype": 6,
+      "aten.unfold.default": 2,
+      "aten.unsqueeze.default": 25,
+      "aten.where.ScalarOther": 7,
+      "aten.where.ScalarSelf": 4,
+      "aten.where.self": 6
+    }
+  }
+}

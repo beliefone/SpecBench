@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specbench"
+version = "0.2.1"
+description = "Prompt-aligned speculative decoding, GPU verification and streaming benchmarks for vLLM"
+requires-python = ">=3.12"
+dependencies = ["vllm==0.36.0", "aiohttp>=3.10"]
+
+[project.scripts]
+specbench-demo = "specbench.demo:main"
+specbench-edit = "specbench.edit:main"
+specbench-screen = "specbench.screen:main"
+
+[project.entry-points."vllm.general_plugins"]
+specbench = "specbench.plugin:register"
+
+[tool.setuptools]
+packages = ["specbench", "specbench._fixtures"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"specbench._fixtures" = "experiments/v2"
+
+[tool.setuptools.package-data]
+"specbench._fixtures" = ["*.json", "*.jsonl", "*.csv"]
+specbench = ["template.html", "v2.html", "v2.css", "v2.js", "v2.systems.js", "v2.review.js"]

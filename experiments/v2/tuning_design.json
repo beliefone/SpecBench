@@ -1,0 +1,36 @@
+{
+  "role": "Follow-up to the fixed-K comparisons. Independently tune the verification width of each method. No change to the primary measurements or to inference code.",
+  "model": "1.7B",
+  "concurrency": 4,
+  "batch_invariant": true,
+  "backend": "FLASH_ATTN",
+  "prefix_caching": false,
+  "families": [
+    "wide",
+    "align",
+    "suffix",
+    "corpus"
+  ],
+  "widths": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "corpus_tokens": 1048576,
+  "semantics": "wide uses GPU N-gram 1..10. align uses local alignment. suffix disables cross-request history. corpus uses the upstream Suffix GPU corpus capacity of 1,048,576 tokens. All four use the same fixed verification width candidates.",
+  "dev": "Plain dev reference once. Each candidate gets three independently restarted runs of 32 development requests. Seeded randomized order per round. Fresh services have seen only eight unrelated warmup prompts. Highest median dev output tokens/s wins within a family. Break ties by smallest width, retain all candidates.",
+  "dev_repeats": 3,
+  "order_seed": 97431,
+  "request_seed": 42024,
+  "test": "Use selected widths on the existing 64 mixed evaluation inputs. Four balanced Williams rows. Each service measures two phases, each preceded by the fixed eight unrelated warmups. Finish and drain the first pass before reissuing the same inputs in the same order to the same engine. No KV prefix caching. After an interruption rebuild matching history before continuing. Do not pool passes.",
+  "primary": "Block-paired throughput difference vs the best native family as chosen on development data, on the first pass. Accompany with method-level results, exact output identity, quality, SLO and power readings. The second pass probes full input repetition, not an estimate for an online service.",
+  "tie_order": [
+    "wide",
+    "suffix",
+    "corpus"
+  ],
+  "limits": "K is the only tuned parameter. This is not a global search. Repeated inputs are a deliberate positive control for cross-request corpus reuse. All traffic belongs to one local benchmark."
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Check the crossover seen in the short development-only load sweep with longer queues and fixed-length controls. Follow-up, not an untouched test.",
+  "model": "1.7B",
+  "split": "test",
+  "concurrency": 16,
+  "batch_invariant": false,
+  "modes": ["tri-8", "tri-12", "tri-16", "tri-24", "av-24", "pooled-24", "sav-24"],
+  "baseline_choices": ["tri-8", "tri-12", "tri-16", "tri-24"],
+  "control": "Same TRITON_ATTN backend for all methods. Fixed lengths, pooled confidence vs action-conditional confidence, and native adaptive Suffix. Default BF16 math as in the load pilot.",
+  "rotation": "Seven blocks. Every mode starts once in every relative position. New process for each mode. Eight warmups. Three permutations of all 64 mixed inputs per block without drain between permutations. No discarded trials.",
+  "primary": "Median paired throughput change of av-24 vs tri-24. Include every completed stream and the final drain.",
+  "secondary": "Report all methods, exact edit outcomes, output identity, verification counts, SLO, and GPU joules/request. Compare against the fixed K with highest median tokens/s in the other six blocks. Resolve ties by smallest K. No refitting of confidence tables.",
+  "n": 192,
+  "warmup": 8,
+  "permutation_seed": 42024,
+  "cycles": 3
+}

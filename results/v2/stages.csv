@@ -1,0 +1,5 @@
+﻿probe,control,requests,large,injected,max_gap,max_core,max_loop,max_gc,recv,send
+probe-a,False,640,0,0,69.234,68.754,0.0,0.0,0,0
+probe-a,True,16,8,8,171.978,28.433,168.873,0.0,6,2
+probe-b,False,1280,0,0,69.419,68.83,42.109,0.0,0,0
+probe-b,True,16,8,8,170.525,29.235,167.1,0.0,2,6

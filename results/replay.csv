@@ -1,0 +1,7 @@
+﻿work,policy,steps,slots,padded,padding_accepted,accepted,full_steps
+edit,base,958,3832,764,0,2113,426
+edit,unigram,861,3444,108,0,2210,428
+edit,context,837,3348,108,0,2234,446
+qa,base,1358,5432,4264,2,222,18
+qa,unigram,1189,4756,1745,0,399,26
+qa,context,1174,4696,1745,0,414,29
